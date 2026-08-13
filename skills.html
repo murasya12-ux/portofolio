@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="index.html"><img src="icon/icons8-home-32.png" class="nav-icon"></a></li>
+      <li><a href="bio.html"><img src="icon/icons8-user-32.png" class="nav-icon"></a></li>
+      <li><a href="skills.html"><img src="icon/icons8-jigsaw-32.png" class="nav-icon"></a></li>
+      <li><a href="made.html"><img src="icon/icons8-project-32.png" class="nav-icon"></a></li>
+      <li><a href="game.html"><img src="icon/icons8-game-32.png" class="nav-icon"></a></li>
+    </ul>
+  </nav>
+  
+  <div class="scene">
+    <div class="bg">
+    <div class="carousel-3d">
+      <div class="panel far-left">
+        <img src="portofolio gambar/Photoshop Logo – Adobe CC.png">
+      </div>
+      <div class="panel left">
+        <img src="portofolio gambar/Adobe After Effects logos vector (AI, EPS, SVG, PDF, CDR) free download.png">
+      </div>
+
+      <div class="panel center">
+        <img src="portofolio gambar/AI Logo [Adobe Illustrator].png">
+      </div>
+
+      <div class="panel right">
+        <img src="portofolio gambar/Premier.png">
+      </div>
+
+      <div class="panel far-right">
+        <img src="portofolio gambar/Ibis Paint HD Picture.jpg">
+      </div>
+       
+      <button class="btn-prev" onclick="rotate(-1)">&#8249</button>
+      <button class="btn-next" onclick="rotate(1)">&#8250</button>
+    </div>
+    </div>
+  </div>
+
+    <audio id="bgMusic" src="mp3/1.mp3" loop autoplay></audio>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()"></button>
+
+   <script src="javascript.js"></script>
+</body>
+</html>

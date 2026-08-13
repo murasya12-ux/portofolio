@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" href="carousel3d.css">
+
+</head>
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="index.html"><img src="icon/icons8-home-32.png" class="nav-icon"></a></li>
+      <li><a href="bio.html"><img src="icon/icons8-user-32.png" class="nav-icon"></a></li>
+      <li><a href="skills.html"><img src="icon/icons8-jigsaw-32.png" class="nav-icon"></a></li>
+      <li><a href="made.html"><img src="icon/icons8-project-32.png" class="nav-icon"></a></li>
+      <li><a href="game.html"><img src="icon/icons8-game-32.png" class="nav-icon"></a></li>
+  </nav>
+
+   <div class="app">
+
+    <!-- THUMBNAIL CAROUSEL -->
+    <div class="thumbnail-section">
+      <div class="thumbnails" id="thumbnails">
+        <div class="thumb active" onclick="selectGame(0)"><img src="gamafav/Doctor arknights.jpg" alt="Game 1"></div>
+        <div class="thumb" onclick="selectGame(1)"><img src="gamafav/gt.png" alt="Game 2"></div>
+        <div class="thumb" onclick="selectGame(2)"><img src="gamafav/fgo.png" alt="Game 3"></div>
+        <div class="thumb" onclick="selectGame(3)"><img src="gamafav/wt.png" alt="Game 4"></div>
+        <div class="thumb" onclick="selectGame(4)"><img src="gamafav/zzz.png" alt="Game 5"></div>
+        <div class="thumb" onclick="selectGame(5)"><img src="gamafav/forest.jpg" alt="Game 6"></div>
+        <div class="thumb" onclick="selectGame(6)"><img src="gamafav/mc.jpg" alt="Game 7"></div>
+        <div class="thumb" onclick="selectGame(7)"><img src="game8.jpg" alt="Game 8"></div>
+      </div>
+      <div class="thumb-nav">
+        <button onclick="scrollThumbs(-1)">&#8249;</button>
+        <button onclick="scrollThumbs(1)">&#8250;</button>
+      </div>
+      <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal()">X</button>
+          <img src="" id="modalImg" class="moda-img">
+          <div class="modal-content">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+            <div class="modal-tags" id="modalTags"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+      <div class="hero-bg">
+        <img src="gamafav/AK.png" alt="Hero" id="heroImg">
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <span class="tag new">PC AND MOBILE</span>
+        <h1 class="hero-title" id="heroTitle">Arknight</h1>
+        <p class="hero-desc" id="heroDesc">Arknights is a free-to-play tactical RPG/tower defense mobile game with gacha game mechanics, developed and published by Chinese studio Hypergryph.</p>
+        <div class="hero-btns">
+          <button class="btn-more" onclick="openModal()">Details</button>
+          <button class="btn-wish">♥️</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+    <audio id="bgMusic" src="mp3/1.mp3" loop autoplay></audio>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()"></button>
+
+  <script src="javascript.js"></script>
+
+</body>
+</html>
