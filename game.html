@@ -36,18 +36,26 @@
         <button onclick="scrollThumbs(-1)">&#8249;</button>
         <button onclick="scrollThumbs(1)">&#8250;</button>
       </div>
-      <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
-        <div class="modal-box" onclick="event.stopPropagation()">
-          <button class="modal-close" onclick="closeModal()">X</button>
-          <img src="" id="modalImg" class="moda-img">
-          <div class="modal-content">
-            <h2 id="modalTitle"></h2>
-            <p id="modalDesc"></p>
-            <div class="modal-tags" id="modalTags"></div>
-          </div>
-        </div>
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    
+    <div class="modal-layout">
+      <div class="modal-left">
+        <img src="" id="modalImg" class="modal-img-main">
+        <div class="modal-screenshots" id="modalScreenshots"></div>
+      </div>
+      <div class="modal-right">
+        <h2 id="modalTitle"></h2>
+        <div class="modal-tags" id="modalTags"></div>
+        <p class="modal-label">About</p>
+        <p id="modalDesc"></p>
+        <p class="modal-label">Gameplay</p>
+        <p id="modalGameplay"></p>
       </div>
     </div>
+  </div>
+</div>
 
     <!-- HERO SECTION -->
     <div class="hero">

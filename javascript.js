@@ -33,14 +33,38 @@ const heroDesc = document.getElementById('heroDesc');
 const thumbnailsEl = document.getElementById('thumbnails');
 
 const games = [
-  { img: 'gamafav/AK.png', title: 'ARKNIGHT', desc: 'Arknights is a free-to-play tactical RPG/tower defense mobile game with gacha game mechanics, developed and published by Chinese studio Hypergryph.', tags: ['RPG', 'Tower Defense', 'Gacha'] },
-  { img: 'gamafav/gt-background.jpg', title: 'Guardian Tales', desc: 'Guardian Tales revolves around an imaginary kingdom called Kanterbury where you play as The Knight trying to save said kingdom.', tags: ['RPG', 'Adventure', 'Gacha'] },
-  { img: 'gamafav/mash.jpg', title: 'Fate Grand Order', desc: 'The game is centered around turn-based combat where the player summons and commands powerful familiars known as Servants.', tags: ['RPG', 'Turn-Based', 'Gacha'] },
-  { img: 'gamafav/war-Thunder.jpg', title: 'War Thunder', desc: 'War Thunder is the most comprehensive free-to-play MMO military game dedicated to aviation, armoured vehicles, and naval vessels.', tags: ['Action', 'MMO', 'Simulation'] },
-  { img: 'gamafav/Zenless zone zero.jpg', title: 'Zenless Zone Zero', desc: 'Zenless Zone Zero is an urban fantasy ARPG from HoYoverse set in a contemporary civilisation destroyed by a calamity known as Hollows.', tags: ['ARPG', 'Fantasy', 'Gacha'] },
-  { img: 'gamafav/theforest.jpg', title: 'The Forest', desc: 'As the lone survivor of a passenger jet crash, you find yourself in a mysterious forest battling to stay alive against cannibalistic mutants.', tags: ['Survival', 'Horror', 'Open World'] },
-  { img: 'gamafav/minecraft.jpg', title: 'Minecraft', desc: 'Minecraft is a three-dimensional sandbox video game that has no required goals, giving players a large amount of freedom in how to play.', tags: ['Sandbox', 'Survival', 'Creative'] },
-  { img: 'gamafav/AK.png', title: 'Dead Island 2', desc: 'Slash, smash, and shoot your way through an undead paradise as you fight to survive.', tags: ['Action', 'Zombie', 'Co-op'] },
+  { 
+    img: 'gamafav/AK.png', 
+    title: 'ARKNIGHT', 
+    desc: 'Arknights is a free-to-play tactical RPG/tower defense mobile game with gacha game mechanics.',
+    gameplay: 'Players deploy Operators on a grid-based map to defend against waves of enemies. Each Operator has unique skills and roles like Vanguard, Guard, Sniper, and more.',
+    tags: ['RPG', 'Tower Defense', 'Gacha'],
+    screenshots: ['gamafav/ak1.jpg', 'gamafav/ak2.jpg', 'gamafav/ak3.jpg']
+  },
+  { 
+    img: 'gamafav/AK.png', 
+    title: 'ARKNIGHT', 
+    desc: 'Arknights is a free-to-play tactical RPG/tower defense mobile game with gacha game mechanics.',
+    gameplay: 'Players deploy Operators on a grid-based map to defend against waves of enemies. Each Operator has unique skills and roles like Vanguard, Guard, Sniper, and more.',
+    tags: ['RPG', 'Tower Defense', 'Gacha'],
+    screenshots: ['gamafav/ak1.jpg', 'gamafav/ak2.jpg', 'gamafav/ak3.jpg']
+  },
+  { 
+    img: 'gamafav/AK.png', 
+    title: 'ARKNIGHT', 
+    desc: 'Arknights is a free-to-play tactical RPG/tower defense mobile game with gacha game mechanics.',
+    gameplay: 'Players deploy Operators on a grid-based map to defend against waves of enemies. Each Operator has unique skills and roles like Vanguard, Guard, Sniper, and more.',
+    tags: ['RPG', 'Tower Defense', 'Gacha'],
+    screenshots: ['gamafav/ak1.jpg', 'gamafav/ak2.jpg', 'gamafav/ak3.jpg']
+  },
+  { 
+    img: 'gamafav/AK.png', 
+    title: 'ARKNIGHT', 
+    desc: 'Arknights is a free-to-play tactical RPG/tower defense mobile game with gacha game mechanics.',
+    gameplay: 'Players deploy Operators on a grid-based map to defend against waves of enemies. Each Operator has unique skills and roles like Vanguard, Guard, Sniper, and more.',
+    tags: ['RPG', 'Tower Defense', 'Gacha'],
+    screenshots: ['gamafav/ak1.jpg', 'gamafav/ak2.jpg', 'gamafav/ak3.jpg']
+  },
 ];
 
 let selectedGame = 0;
@@ -64,12 +88,31 @@ function scrollThumbs(dir) {
 
 function openModal() {
   const game = games[selectedGame];
-  document.getElementById('modalImg').src = game.img;
+  const mainImg = document.getElementById('modalImg');
+  mainImg.src = game.img;
   document.getElementById('modalTitle').textContent = game.title;
   document.getElementById('modalDesc').textContent = game.desc;
+  document.getElementById('modalGameplay').textContent = game.gameplay;
+
   const tagsEl = document.getElementById('modalTags');
   tagsEl.innerHTML = game.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+
+  const screensEl = document.getElementById('modalScreenshots');
+  if (game.screenshots && game.screenshots.length > 0) {
+    screensEl.innerHTML = game.screenshots.map((src, i) => 
+      `<img src="${src}" class="modal-screenshot ${i===0?'active':''}" onclick="changeMainImg(this, '${src}')">`
+    ).join('');
+  } else {
+    screensEl.innerHTML = '';
+  }
+
   document.getElementById('modalOverlay').classList.add('open');
+}
+
+function changeMainImg(el, src) {
+  document.getElementById('modalImg').src = src;
+  document.querySelectorAll('.modal-screenshot').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
 }
 
 function closeModal() {
